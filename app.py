@@ -14,9 +14,6 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 
 
-# ---------------------------------------------------------------------------
-# Banco de dados
-# ---------------------------------------------------------------------------
 def get_db():
     if "db" not in g:
         g.db = sqlite3.connect(DATABASE)
@@ -66,15 +63,12 @@ def linha_para_lista(linha):
 
 
 def buscar_lista(lista_id):
-    linha = get_db().execute(
-        "SELECT * FROM listas WHERE id = ?", (lista_id,)
-    ).fetchone()
+    linha = (
+        get_db().execute("SELECT * FROM listas WHERE id = ?", (lista_id,)).fetchone()
+    )
     return linha_para_lista(linha) if linha else None
 
 
-# ---------------------------------------------------------------------------
-# Filtros de template
-# ---------------------------------------------------------------------------
 @app.template_filter("data_br")
 def data_br(valor):
     """'2026-12-08' -> '08/12/2026'."""
@@ -86,19 +80,16 @@ def data_br(valor):
         return valor
 
 
-# ---------------------------------------------------------------------------
-# Rotas (CRUD)
-# ---------------------------------------------------------------------------
 @app.route("/")
 def index():
-    linhas = get_db().execute(
-        "SELECT * FROM listas ORDER BY data_compra DESC, id DESC"
-    ).fetchall()
+    linhas = (
+        get_db()
+        .execute("SELECT * FROM listas ORDER BY data_compra DESC, id DESC")
+        .fetchall()
+    )
     listas = [linha_para_lista(linha) for linha in linhas]
     total_itens = sum(lista["total_itens"] for lista in listas)
-    return render_template(
-        "index.html", listas=listas, total_itens=total_itens
-    )
+    return render_template("index.html", listas=listas, total_itens=total_itens)
 
 
 @app.route("/nova", methods=["GET", "POST"])
