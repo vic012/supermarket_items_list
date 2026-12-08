@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ lista.nome }} · Lista de Supermercados{% endblock %}
+
+{% block conteudo %}
+<section class="painel">
+  <div>
+    <h1>{{ lista.nome }}</h1>
+    <p class="subtitulo">
+      {% if lista.mercado %}🏪 {{ lista.mercado }} · {% endif %}
+      📅 {{ lista.data_compra|data_br }}
+    </p>
+  </div>
+  <div class="acoes">
+    <a class="botao botao-secundario" href="{{ url_for('editar', lista_id=lista.id) }}">Editar</a>
+    <form method="post" action="{{ url_for('excluir', lista_id=lista.id) }}"
+          onsubmit="return confirm('Excluir a lista &quot;{{ lista.nome }}&quot;?');">
+      <button type="submit" class="botao botao-perigo">Excluir</button>
+    </form>
+    <a class="botao botao-suave" href="{{ url_for('index') }}">← Voltar</a>
+  </div>
+</section>
+
+<div class="detalhe">
+  <section class="bloco-bloco">
+    <h2>Itens ({{ lista.total_itens }})</h2>
+    {% if lista.itens %}
+      <ul class="lista-itens">
+        {% for item in lista.itens %}
+          <li>
+            <label>
+              <input type="checkbox">
+              <span>{{ item }}</span>
+            </label>
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="dica">Os checkboxes são só para conferência durante as compras.</p>
+    {% else %}
+      <p class="vazio-card">Nenhum item nesta lista.</p>
+    {% endif %}
+  </section>
+
+  <aside class="bloco-bloco">
+    <h2>Observações</h2>
+    {% if lista.observacoes %}
+      <p class="texto-observacoes">{{ lista.observacoes }}</p>
+    {% else %}
+      <p class="vazio-card">Sem observações.</p>
+    {% endif %}
+
+    <h2 class="titulo-info">Informações</h2>
+    <dl class="info">
+      <dt>Criada em</dt>
+      <dd>{{ lista.criado_em[8:10] }}/{{ lista.criado_em[5:7] }}/{{ lista.criado_em[0:4] }}</dd>
+      <dt>Atualizada em</dt>
+      <dd>{{ lista.atualizado_em[8:10] }}/{{ lista.atualizado_em[5:7] }}/{{ lista.atualizado_em[0:4] }}</dd>
+    </dl>
+  </aside>
+</div>
+{% endblock %}

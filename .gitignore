@@ -1,0 +1,39 @@
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.secrets
+
+# Banco de dados local (recriado automaticamente)
+listas.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.python-version
+
+# Logs e caches
+*.log
+.pytest_cache/
+.ruff_cache/
+.cache/
+htmlcov/
+.coverage
+
+# Editores e sistema operacional
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

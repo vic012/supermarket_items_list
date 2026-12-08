@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}Lista de Supermercados{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a class="marca" href="{{ url_for('index') }}">
+        <span class="marca-icone">🛒</span>
+        <span>
+          <strong>Lista de Supermercados</strong>
+          <small>Organize suas compras</small>
+        </span>
+      </a>
+      <a class="botao botao-primario" href="{{ url_for('nova') }}">+ Nova lista</a>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+      {% if mensagens %}
+        <div class="avisos">
+          {% for categoria, mensagem in mensagens %}
+            <div class="aviso aviso-{{ categoria }}">{{ mensagem }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      CRUD de listas de compra · Flask + SQLite
+    </div>
+  </footer>
+</body>
+</html>

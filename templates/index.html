@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block titulo %}Minhas listas · Lista de Supermercados{% endblock %}
+
+{% block conteudo %}
+<section class="painel">
+  <div>
+    <h1>Minhas listas</h1>
+    <p class="subtitulo">
+      {{ listas|length }} lista{{ '' if listas|length == 1 else 's' }}
+      · {{ total_itens }} item{{ '' if total_itens == 1 else 'ns' }} no total
+    </p>
+  </div>
+</section>
+
+{% if listas %}
+  <div class="grade">
+    {% for lista in listas %}
+      <article class="cartao">
+        <div class="cartao-topo">
+          <h2><a href="{{ url_for('ver', lista_id=lista.id) }}">{{ lista.nome }}</a></h2>
+          <span class="selo">{{ lista.total_itens }} item{{ '' if lista.total_itens == 1 else 'ns' }}</span>
+        </div>
+
+        <p class="meta">
+          {% if lista.mercado %}<span>🏪 {{ lista.mercado }}</span>{% endif %}
+          <span>📅 {{ lista.data_compra|data_br }}</span>
+        </p>
+
+        {% if lista.itens %}
+          <ul class="previa-itens">
+            {% for item in lista.itens[:4] %}
+              <li>{{ item }}</li>
+            {% endfor %}
+            {% if lista.total_itens > 4 %}
+              <li class="mais-itens">+ {{ lista.total_itens - 4 }} item(ns)</li>
+            {% endif %}
+          </ul>
+        {% else %}
+          <p class="vazio-card">Nenhum item adicionado ainda.</p>
+        {% endif %}
+
+        <div class="acoes">
+          <a class="botao botao-suave" href="{{ url_for('ver', lista_id=lista.id) }}">Ver</a>
+          <a class="botao botao-secundario" href="{{ url_for('editar', lista_id=lista.id) }}">Editar</a>
+          <form method="post" action="{{ url_for('excluir', lista_id=lista.id) }}"
+                onsubmit="return confirm('Excluir a lista &quot;{{ lista.nome }}&quot;?');">
+            <button type="submit" class="botao botao-perigo">Excluir</button>
+          </form>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <section class="estado-vazio">
+    <div class="estado-vazio-icone">🛒</div>
+    <h2>Você ainda não tem listas</h2>
+    <p>Crie sua primeira lista de compras e comece a organizar o mercado.</p>
+    <a class="botao botao-primario" href="{{ url_for('nova') }}">+ Criar primeira lista</a>
+  </section>
+{% endif %}
+{% endblock %}
